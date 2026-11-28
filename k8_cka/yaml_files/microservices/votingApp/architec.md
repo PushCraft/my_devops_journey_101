@@ -1,30 +1,107 @@
-This is a **Voting Application using Microservices Architecture**, consisting of five independent Pods.
+
+# Microservices Architecture - Voting App
 
 
 ![alt text](image.png)
 
-| Component  | Technology         | Responsibility                                       |
-| ---------- | ------------------ | ---------------------------------------------------- |
-| Voting App | Python             | Accepts votes from users                             |
-| Redis      | In-memory database | Temporarily stores incoming votes                    |
-| Worker     | .NET               | Reads votes from Redis and writes them to PostgreSQL |
-| PostgreSQL | Database           | Persistently stores voting data                      |
-| Result App | Node.js            | Reads PostgreSQL and displays results                |
+## Components
 
-### **Application flow**
+| Component  | Technology | Port | Purpose                |
+|------------|------------|------|------------------------|
+| Voting App | Python     | 80   | Accepts user votes     |
+| Redis      | Redis      | 6379 | Temporarily holds votes|
+| Worker     | .NET       | N/A  | Processes votes        |
+| Database   | PostgreSQL | 5432 | Stores votes           |
+| Result App | Node.js    | 80   | Displays results       |
 
-### **Which Kubernetes Services are required?**
+## Communication Flow
 
-| Pod        | Service type | Reason                         |
-| ---------- | ------------ | ------------------------------ |
-| Voting App | NodePort     | External user access           |
-| Result App | NodePort     | External user access           |
-| Redis      | ClusterIP    | Internal communication         |
-| PostgreSQL | ClusterIP    | Internal communication         |
-| Worker     | Not required | Initiates outbound connections |
+User -> Voting App -> Redis
+                       |
+                     Worker
+                       |
+                   PostgreSQL
+                       |
+                  Result App <- User
 
-**Total: 5 Pods and 4 Services** for this proposed lab configuration.
+## Kubernetes Services
 
-The Worker doesn't need a Service because no other application needs to initiate a connection to it.
+| Component  | Service Type | Service Name | Port |
+|------------|--------------|--------------|------|
+| Voting App | NodePort     | voting-app   | 80   |
+| Result App | NodePort     | result-app   | 80   |
+| Redis      | ClusterIP    | redis        | 6379 |
+| PostgreSQL | ClusterIP    | db           | 5432 |
+| Worker     | Not required | N/A          | N/A  |
 
-This example brings together everything you have learned about Pods, microservices, ClusterIP and NodePort.
+- ClusterIP: Internal communication between Pods.
+- NodePort: External access for users (configured later).
+- Worker does not require a Service because it initiates
+  connections rather than receiving them.
+
+## Internal Communication
+
+Voting App -> redis:6379 (Submit votes)
+Worker     -> redis:6379 (Retrieve votes)
+Worker     -> db:5432    (Store votes)
+Result App -> db:5432    (Retrieve results)
+
+## Example: Redis ClusterIP Service
+
+```yaml
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: redis
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: redis
+
+  ports:
+    - port: 6379
+      targetPort: 6379
+```
+
+## Example: PostgreSQL ClusterIP Service
+
+```yaml
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: db
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: postgres
+
+  ports:
+    - port: 5432
+      targetPort: 5432
+```
+
+Note: Selectors must match the actual Pod labels.
+
+## Verification
+
+kubectl get pods
+kubectl get svc
+kubectl get endpoints
+kubectl describe svc redis
+kubectl describe svc db
+
+## Summary
+
+- Current stage: 5 Pods + 2 ClusterIP Services.
+- Final architecture: 5 Pods + 4 Services.
+- Services provide stable IP addresses and DNS names.
+- Selectors associate Services with matching Pods.
+- Each application component can be managed independently.
+- Deployments can later replace standalone Pods for scaling,
+  self-healing and rolling updates.
