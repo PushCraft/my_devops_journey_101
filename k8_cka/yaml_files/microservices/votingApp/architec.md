@@ -4,6 +4,16 @@
 
 ![alt text](image.png)
 
+| Container name | Image |
+|---|---|
+| `voting-app` | `kodekloud/examplevotingapp_vote:v1` |
+| `result-app` | `kodekloud/examplevotingapp_result:v1` |
+| `worker` | `kodekloud/examplevotingapp_worker:v1` |
+| `redis` | `redis` |
+| `postgres` | `postgres` |
+
+
+
 ## Components
 
 | Component  | Technology | Port | Purpose                |
