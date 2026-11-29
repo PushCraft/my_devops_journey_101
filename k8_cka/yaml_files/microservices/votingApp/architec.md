@@ -115,3 +115,13 @@ kubectl describe svc db
 - Each application component can be managed independently.
 - Deployments can later replace standalone Pods for scaling,
   self-healing and rolling updates.
+
+
+
+
+  Hands on : 
+ - we are going to deploy the "Voting" application onto a K8 cluster.
+ - we are going to create Pod definition file for each one of the services in   our  application. 
+
+
+ 
