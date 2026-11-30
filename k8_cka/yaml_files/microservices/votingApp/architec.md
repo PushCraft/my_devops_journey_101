@@ -128,3 +128,10 @@ kubectl describe svc db
  
  $ kubectl apply -f .         #  This will apply to all the ".yaml" , ".yml", ".json" in PWD.
  ![alt text](image-2.png)
+
+ This is upo and running, But we can not easily scale, monitor, replace the pods.
+
+ # Deployments : 
+ ![alt text](image-3.png)
+
+ Let's de

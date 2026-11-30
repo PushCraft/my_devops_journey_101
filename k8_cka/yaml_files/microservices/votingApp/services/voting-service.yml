@@ -7,7 +7,7 @@ spec:
   type: NodePort         # Needs to be accessible outside of K8 Cluster.
   ports: 
     - name: "vote-service"
-      targetPort: 8080
+      targetPort: 80
       port:  80
       nodePort: 31000
   selector:
