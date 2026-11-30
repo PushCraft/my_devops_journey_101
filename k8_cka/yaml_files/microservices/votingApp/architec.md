@@ -133,3 +133,7 @@ kubectl describe svc db
 
  # Deployments :  This gives much more control.
  ![alt text](image-3.png)
+
+
+# To increase or change the replicas on the running cluster:
+$ kubectl scale deployment PodName --replicas=5      # This will change the replica to "5".
