@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: result
+
+spec:
+  type: NodePort # Needs to be accessibale outside of k8 cluster. 
+  ports: 
+    - name: "result-service"
+      targetPort: 80
+      port:  8081
+      nodePort: 31001
+  selector:
+    app: result 

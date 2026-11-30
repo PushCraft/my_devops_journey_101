@@ -3,9 +3,9 @@ apiVersion: v1
 kind: Pod
 
 metadata:
- name:
+ name: result
  labels:
-
+   app: result
 spec:
  containers:
   - name: result

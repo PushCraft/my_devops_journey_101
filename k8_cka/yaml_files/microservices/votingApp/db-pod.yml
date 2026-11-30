@@ -5,7 +5,7 @@ kind : Pod
 metadata:
   name: db
   labels:
-    name: db
+    app: db
 
 spec:
  containers:

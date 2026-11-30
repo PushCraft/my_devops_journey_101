@@ -123,5 +123,8 @@ kubectl describe svc db
  - we are going to deploy the "Voting" application onto a K8 cluster.
  - we are going to create Pod definition file for each one of the services in   our  application. 
 
-
+ we have pod and service config file: 
+ ![alt text](image-1.png)
  
+ $ kubectl apply -f .         #  This will apply to all the ".yaml" , ".yml", ".json" in PWD.
+ ![alt text](image-2.png)
