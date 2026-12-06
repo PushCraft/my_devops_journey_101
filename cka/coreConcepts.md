@@ -39,12 +39,102 @@ $ docker exec containerName     or $ crictl exec containerName
 
 
 
-# etcd 
-etcd is a distributed key-value database that Kubernetes uses to persist its cluster state.
+________________________________________
+# ETCD
 
-The API Server communicates directly with etcd. 
-Other standard Kubernetes components interact with cluster state through the "API Server".
+etcd is a distributed key-value database used by Kubernetes to persist its cluster state.
 
-  kubectl(API request )     ->      API-Server (READ and WRITE )     ->     etcd  ( Persistent state )
+## What does etcd store?
+- Nodes, Pods, ReplicaSets and Deployments.
+- Services, ConfigMaps and Secrets.
+- Roles, RoleBindings and cluster configuration.
+etcd stores Kubernetes API objects, not the actual containers, container images or application files.
 
+## Communication Flow
+kubectl (API Request) → API Server (Read/Write) → etcd (Persistent State)
+The API Server communicates directly with etcd.
+Other standard Kubernetes components interact with cluster state through the API Server.
 
+## ETCD Components
+- `etcd`    : Database server.
+- `etcdctl` : CLI used to communicate with the etcd server.
+- `etcdutl` : Utility used for database maintenance and snapshot restoration.
+
+## Default Ports
+- 2379 : Client communication (API Server / etcdctl).
+- 2380 : Peer communication between etcd members.
+
+## ETCD Installation Methods
+- From Scratch : Download binaries, configure and run etcd manually.
+- kubeadm      : Automatically configures etcd as a static Pod by default.
+
+## Important Paths (kubeadm)
+- /etc/kubernetes/manifests/etcd.yaml : Static Pod configuration.
+- /var/lib/etcd                     : Database storage directory.
+- /etc/kubernetes/pki/etcd/          : ETCD certificates.
+
+## Essential Commands
+### Fundamentals (Standalone ETCD)
+
+```bash
+etcd                         # Start the etcd server
+etcd --version               # Check server version
+
+etcdctl version              # Check client version
+etcdctl --help               # View available commands
+
+etcdctl put key1 value1       # Create or update a key
+etcdctl get key1              # Retrieve a value
+etcdctl del key1              # Delete a key
+etcdctl get "" --prefix       # Retrieve all key-value pairs
+etcdctl get "" --prefix --keys-only  # Retrieve all keys
+
+etcdctl endpoint health      # Check database health
+etcdctl endpoint status      # Check database status
+etcdctl member list          # List etcd cluster members
+```
+
+### Kubernetes / CKA
+```bash
+# Find the etcd Pod
+kubectl get pods -n kube-system | grep etcd
+
+# Find the etcd container on the control-plane node
+sudo crictl ps --name etcd
+
+# View etcd configuration
+sudo cat /etc/kubernetes/manifests/etcd.yaml
+
+# Check API Server's etcd connection configuration
+sudo grep -- '--etcd-' /etc/kubernetes/manifests/kube-apiserver.yaml
+
+# Inspect the database storage directory
+sudo ls -lah /var/lib/etcd
+```
+
+### ETCD Backup and Restore
+
+```bash
+# Backup
+etcdctl snapshot save backup.db
+
+# Verify backup
+etcdutl snapshot status backup.db -w table
+
+# Restore into a new data directory
+etcdutl snapshot restore backup.db --data-dir=/var/lib/etcd-restored
+```
+
+Note: Kubernetes-managed etcd typically requires the endpoint,
+CA certificate, client certificate and private key for etcdctl commands.
+Restoring a snapshot also requires reconfiguring the etcd instance.
+
+## Key Takeaways
+
+- etcd       : Persistent cluster state.
+- etcdctl    : Database client.
+- etcdutl    : Database maintenance and recovery.
+- API Server : Communication gateway.
+- Raft       : Consensus algorithm for distributed etcd members.
+- Quorum     : Majority of members required for consensus.
+-----------------------------
