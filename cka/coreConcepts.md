@@ -7,8 +7,6 @@ kubectl vs crictl vs
 
 # **Kubernetes Architecture | Runtime & CLI Layers**
 
-Your actual MacBook + Docker Desktop + kind Kubernetes architecture. Worker 2 is expanded to show its internal components.
-
 | Component      | Type             | Communicates with     | Responsibility                     |
 | -------------- | ---------------- | --------------------- | ---------------------------------- |
 | **kubectl**    | CLI              | API Server            | Cluster administration             |
@@ -24,8 +22,7 @@ Your actual MacBook + Docker Desktop + kind Kubernetes architecture. Worker 2 is
 **Enter Kubernetes node**\
 `docker exec -it desktop-worker2 bash`
 
-
-## **3. Docker syntax comparison**
+## Commands : 
 
 | Operation | docker     | nerdctl    | crictl     | kubectl    |
 | --------- | ---------- | ---------- | ---------- | ---------- |
@@ -35,3 +32,19 @@ Your actual MacBook + Docker Desktop + kind Kubernetes architecture. Worker 2 is
 | Shell     | `exec -it` | `exec -it` | `exec -it` | `exec -it` |
 | Inspect   | `inspect`  | `inspect`  | `inspect`  | `describe` |
 | Pull      | `pull`     | `pull`     | `pull`     | N/A        |
+
+**docker VS crictl : they have same commands. 
+Like: attach, exec, images, info, inspect, logs, ps, status, version, create, pull, rm, rmi, run, start, stop, update
+$ docker exec containerName     or $ crictl exec containerName 
+
+
+
+# etcd 
+etcd is a distributed key-value database that Kubernetes uses to persist its cluster state.
+
+The API Server communicates directly with etcd. 
+Other standard Kubernetes components interact with cluster state through the "API Server".
+
+  kubectl(API request )     ->      API-Server (READ and WRITE )     ->     etcd  ( Persistent state )
+
+
