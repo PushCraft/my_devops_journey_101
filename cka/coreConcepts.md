@@ -464,6 +464,19 @@ $ kubectl scale rs myapp-replicaset1 --replicas=6
 $ kubectl edit rs myapp-replicaset              # Make the required changes > 
 
 
+# CKA rule to remember: When using "edit" or modifying the yml file.
+# Modify live configuration quickly
+kubectl edit pod web01
+
+# Provision or update desired configuration
+kubectl apply -f pod.yaml
+
+# Export live configuration
+kubectl get pod web01 -o yaml > pod-new.yaml
+
+# Recreate when immutable fields must change
+kubectl replace --force -f pod.yaml
+
 
 
 
