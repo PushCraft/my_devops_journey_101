@@ -360,6 +360,101 @@ $ kubectl get daemonset -n kube-system
 ![alt text](image-6.png)
 
 
+# Pods
+A Pod is the smallest schedulable workload object in Kubernetes.
+A Pod is not simply another name for a container. It is an execution environment containing one or more closely related containers.
+
+![alt text](image-7.png)
+
+Containers inside the same Pod:
+- Share the Pod's network namespace and IP address.
+- Can communicate using localhost.
+- Can share explicitly mounted volumes.
+- Cannot ordinarily bind the same address and port simultaneously.
+- Are scheduled together onto the same node.
+
+Troubleshoot:
+kubectl describe pod web01
+kubectl logs web01
+kubectl logs web01 --previous
+
+Troubleshoot: for multi-container pod:
+kubectl logs web01 -c nginx
+kubectl exec -it web01 -c nginx -- /bin/sh
+
+## **Pause Container vs Helper Container (Sidecar)**
+
+### **1. Pause Container (Infrastructure Container)**
+- Automatically created by the container runtime when a Pod is created.
+- Maintains the Pod's shared network namespace and networking environment.
+- Allows application containers to restart without losing the Pod's IP address, provided the Pod sandbox remains intact.
+- Not explicitly defined in the Pod YAML.
+
+### **2. Helper Container (Sidecar Container)**
+- Explicitly defined in the Pod YAML.
+- Runs alongside the main application container.
+- Shares the Pod's network namespace and can share storage volumes.
+- Used for logging, monitoring, proxies and configuration synchronization.
+- Optional, depending on application requirements.
+
+### **Architecture**
+```
+Pod
+├── Pause Container       → Maintains Pod infrastructure
+├── Application Container → Runs the main application
+└── Sidecar Container     → Supports the application
+```
+
+### **Commands**
+```
+# List Pod sandboxes
+crictl pods
+
+# Inspect Pod sandbox
+crictl inspectp <pod-id>
+
+# List application and sidecar containers
+crictl ps -a
+
+# View containers within a Pod
+kubectl describe pod <pod-name>
+```
+
+### **Key Differences**
+
+| Feature         | Pause              | Sidecar                   |
+| --------------- | ------------------ | ------------------------- |
+| Created by      | Container runtime  | User                      |
+| Purpose         | Pod infrastructure | Application support       |
+| Automatic       | Yes                | No                        |
+| Defined in YAML | No                 | Yes                       |
+| Scope           | Pod environment    | Application functionality |
+
+**Remember:** Pause supports the **Pod**. Sidecar supports the **Application**.
+
+
+
+
+# Pods with YAML:
+
+Kubernetes resources are represented as structured API objects. YAML is a human-friendly way to declare those objects.
+Kubernetes works with the object represented by your YAML, not the YAML file as an operating-system.
+
+# Explore the API schema:
+kubectl explain pod
+kubectl explain pod.spec
+kubectl explain pod.spec.containers
+kubectl explain pod.spec.containers.resources
+
+CKA priority: Critical. Memorize the basic YAML hierarchy, but use "--dry-run" and "kubectl explain" to avoid unnecessarily memorizing every available field.
+
+
+**
+metadata.name defines the actual Pod name.
+containers[].name defines the container name inside the Pod.
+containers[].image defines the image used to create the container.
+
+
 
 
 
