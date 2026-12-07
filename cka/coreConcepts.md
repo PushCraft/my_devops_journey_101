@@ -139,27 +139,6 @@ Restoring a snapshot also requires reconfiguring the etcd instance.
 - Quorum     : Majority of members required for consensus.
 -----------------------------
 
-# api-server.
-![alt text](image-1.png)
-
-**
-## kube-apiserver.service
-A systemd service unit that defines how the kube-apiserver
-process is started, stopped and managed on Linux.
-
-- From Scratch: Managed by systemd (kube-apiserver.service).
-- Via kubeadm: Managed by kubelet as a static Pod.
-
-Configuration Paths:
-- /etc/systemd/system/kube-apiserver.service
-- /etc/kubernetes/manifests/kube-apiserver.yaml
-
-Essential Commands:
-- systemctl status kube-apiserver
-- systemctl cat kube-apiserver
-- journalctl -u kube-apiserver
-- crictl ps --name kube-apiserver
-Same API Server, different lifecycle management.
 
 
 **
@@ -228,3 +207,31 @@ ls /etc/kubernetes/manifests/
 - docker exec: Access a container-based node.
 - crictl     : Communicate with the node's container runtime.
 - exit       : Disconnect from the node.
+
+
+
+# Kube API-server.
+![alt text](image-1.png)
+
+**
+## kube-apiserver.service
+A systemd service unit that defines how the kube-apiserver
+process is started, stopped and managed on Linux.
+
+- From Scratch: Managed by systemd (kube-apiserver.service).
+- Via kubeadm: Managed by kubelet as a static Pod.
+
+Configuration Paths:
+- /etc/systemd/system/kube-apiserver.service
+- /etc/kubernetes/manifests/kube-apiserver.yaml
+
+Essential Commands:
+- systemctl status kube-apiserver
+- systemctl cat kube-apiserver
+- journalctl -u kube-apiserver
+- crictl ps --name kube-apiserver
+Same API Server, different lifecycle management.
+
+**check the seperate "kube-apiserver.md" file
+
+
