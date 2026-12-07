@@ -1,0 +1,59 @@
+# CKA - Certification Tips: Imperative Commands
+
+## 1. Foundation
+
+Instead of manually writing YAML files, use imperative
+kubectl commands to create resources or generate YAML templates.
+
+This saves time and reduces YAML syntax errors during the CKA exam.
+
+## 2. Essential Flags
+
+| Flag | Purpose |
+|---|---|
+| --dry-run=client | Generate the resource locally without creating it |
+| -o yaml | Display output in YAML format |
+| > filename.yaml | Redirect output into a file |
+| --replicas=4 | Specify the desired number of replicas |
+| --image=nginx | Specify the container image |
+
+## 3. Pods
+
+# Create a Pod directly
+kubectl run nginx --image=nginx
+
+# Generate Pod YAML
+kubectl run nginx --image=nginx --dry-run=client -o yaml
+
+# Generate and save Pod YAML
+kubectl run nginx --image=nginx --dry-run=client -o yaml > pod.yaml
+
+## 4. Deployments
+
+# Create a Deployment directly
+kubectl create deployment nginx --image=nginx
+
+# Create a Deployment with 4 replicas
+kubectl create deployment nginx --image=nginx --replicas=4
+
+# Generate Deployment YAML
+kubectl create deployment nginx --image=nginx --dry-run=client -o yaml
+
+# Generate and save Deployment YAML
+kubectl create deployment nginx --image=nginx --replicas=4 --dry-run=client -o yaml > deployment.yaml
+
+## 5. Create or Apply YAML
+
+kubectl create -f deployment.yaml
+kubectl apply -f deployment.yaml
+
+## 6. CKA Strategy
+
+- Simple resource: Use imperative commands.
+- Complex resource: Generate YAML, modify and apply.
+- Avoid writing YAML from scratch when possible.
+- Verify resources after creation.
+
+## Reference
+
+https://kubernetes.io/docs/reference/kubectl/conventions/
