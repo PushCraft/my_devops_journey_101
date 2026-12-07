@@ -235,3 +235,137 @@ Same API Server, different lifecycle management.
 **check the seperate "kube-apiserver.md" file
 
 
+
+# Kube - Contoller Manager ( Supervisor )
+The kube-controller-manager is a control-plane component responsible for monitoring the state of the Kubernetes cluster and ensuring that the actual state matches the desired state.
+
+It runs multiple controllers inside a single process.
+
+Flow ->
+  ![Controller Manager flow](image-2.png)
+This process is known as reconciliation.
+
+
+##  Controllers inside **`kube-controller-manager`
+
+The **Kube Controller Manager** runs multiple specialized controllers, each responsible for maintaining the desired state of a specific Kubernetes resource.
+
+| Controller                    | Responsibility                                 |
+| ----------------------------- | ---------------------------------------------- |
+| **Node Controller**           | Monitors node health and availability.         |
+| **Deployment Controller**     | Manages ReplicaSets and application rollouts.  |
+| **ReplicaSet Controller**     | Maintains the desired number of Pods.          |
+| **Job Controller**            | Ensures Jobs run to completion.                |
+| **Namespace Controller**      | Manages namespace lifecycle and deletion.      |
+| **EndpointSlice Controller**  | Maintains network endpoints for Services.      |
+| **ServiceAccount Controller** | Creates default ServiceAccounts in namespaces. |
+
+![Controller](image-3.png)
+
+
+**Key takeaway:** Each controller has an independent responsibility, but they run within the same `kube-controller-manager` process.
+
+All controllers communicate with the **kube-apiserver** to observe the current state and reconcile it with the desired state.
+
+Commands:
+kubectl get pods -n kube-system | grep controller-manager
+ps -aux | grep kube-controller-manager
+
+
+
+# Kube Scheduler
+The Scheduler is a control-plane process responsible for selecting an appropriate node for an unscheduled Pod.
+It decides where the Pod should run ( on what node ), not how to run it.
+
+![alt text](image-4.png)
+
+## kube-scheduler: Scheduling Process
+    ### 1. Filtering (Which nodes can run the Pod?)
+    Eliminates unsuitable nodes based on:
+    - CPU and memory availability.
+    - Node selectors and required affinity.
+    - Taints and tolerations.
+    - Storage and topology requirements.
+    - Node scheduling availability.
+
+    ### 2. Scoring (Which node is best?)
+    - Ranks the eligible nodes.
+    - Considers resource distribution, affinity and scheduling preferences.
+    - Selects a highest-scoring node.
+
+    ### 3. Binding (Assign the Pod)
+    - Submits the node assignment to the API Server.
+
+## Quick Revision
+Filtering → Eligible nodes
+Scoring   → Best node
+Binding   → Assign Pod to node
+
+
+# Kubelet:
+Kubelet is a background agent running on Kubernetes nodes.
+It is responsible for ensuring that the Pods assigned to its node are running according to their specifications.
+Kubelet is not a CLI. It is a continuously running process.
+Every standard K8 node has its own kubelet. 
+
+Kubelet normally registers its node with the API Server and reports information such as:
+CPU, memory capacity, Container runtime, OS, Architecture, Node conditions.
+
+
+![alt text](image-5.png)
+
+What does kubelet actually do?
+When the kubelet discovers a newly assigned Pod:
+1. Retrieves the Pod specification and required configuration.
+2. Prepares required volumes and local resources.
+3. Requests the container runtime to establish a Pod sandbox.
+4. The runtime normally invokes CNI plugins to configure networking.
+5. Requests image pulls where required.
+6. Starts init containers, if configured, and application containers.
+7. Monitors container state and health probes.
+8. Reports Pod and node status to the API Server.
+The exact sequence can vary, but these are the major responsibilities.
+
+ # Troubleshoot.
+    sudo systemctl status kubelet
+    sudo journalctl -u kubelet -n 100 --no-pager
+    sudo journalctl -u kubelet -f
+    sudo systemctl status containerd
+    sudo crictl info
+    sudo systemctl restart kubelet  # Restart the agent after correcting the configuration issues.
+    ps -aux | grep kubelet     # Viewing Kubelet Options.
+    sudo systemctl cat kubelet
+    sudo cat /var/lib/kubelet/config.yaml
+
+# Kube Proxy.
+
+Kube-proxy commonly runs on each node as a DaemonSet.
+It watches Service and EndpointSlice resources through the API Server and programs local operating-system networking rules.
+These rules allow packets sent to a virtual Service IP to be redirected to an appropriate backend Pod.
+Depending on configuration, networking implementations may use iptables, nftables, IPVS or eBPF-based alternatives. 
+Kubernetes+1
+
+Important: Application packets normally do not pass through the kube-proxy process itself in Linux kernel-rule-based implementations. Kube-proxy configures the rules that handle them.
+
+
+These components handle different aspects of cluster networking.
+
+CNI Implementation  : Gives Pods network connectivity. "Container Network Interface".
+Kube-Proxy          : Implements Service traffic forwarding.
+CoreDNS             : Resolves DNS names.
+
+$ kubectl get pods -n kube-system            # Should be with name "kube-proxy-XXX"
+$ kubectl get daemonset -n kube-system
+
+![alt text](image-6.png)
+
+
+
+
+
+
+
+
+
+
+
