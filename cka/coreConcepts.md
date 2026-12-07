@@ -138,3 +138,93 @@ Restoring a snapshot also requires reconfiguring the etcd instance.
 - Raft       : Consensus algorithm for distributed etcd members.
 - Quorum     : Majority of members required for consensus.
 -----------------------------
+
+# api-server.
+![alt text](image-1.png)
+
+**
+## kube-apiserver.service
+A systemd service unit that defines how the kube-apiserver
+process is started, stopped and managed on Linux.
+
+- From Scratch: Managed by systemd (kube-apiserver.service).
+- Via kubeadm: Managed by kubelet as a static Pod.
+
+Configuration Paths:
+- /etc/systemd/system/kube-apiserver.service
+- /etc/kubernetes/manifests/kube-apiserver.yaml
+
+Essential Commands:
+- systemctl status kube-apiserver
+- systemctl cat kube-apiserver
+- journalctl -u kube-apiserver
+- crictl ps --name kube-apiserver
+Same API Server, different lifecycle management.
+
+
+**
+# Connecting to Kubernetes Nodes
+
+## 1. Identify Nodes
+```bash
+kubectl get nodes
+kubectl get nodes -o wide    # Node names, roles and IP addresses
+```
+
+## 2. Production / Self-Managed Kubernetes (SSH)
+```bash
+ssh username@<node-ip>
+ssh -i private-key.pem username@<node-ip>
+```
+Common usernames:
+- Ubuntu EC2   : ubuntu
+- Amazon Linux : ec2-user
+- On-premises  : Configured Linux username
+Production environments may require VPN, bastion hosts or
+cloud-managed access. Managed Kubernetes control-plane nodes
+are generally not directly accessible.
+
+## 3. CKA Exam / KodeKloud Labs (SSH)
+```bash
+ssh controlplane
+ssh node01
+ssh node02
+```
+Use the node names and access instructions provided in the exam/lab.
+
+## 4. Docker Desktop / Kind (Docker Exec)
+```bash
+docker ps
+docker exec -it desktop-control-plane bash
+docker exec -it desktop-worker bash
+docker exec -it desktop-worker2 bash
+```
+No SSH credentials required. Nodes run as containers.
+
+## 5. Kubernetes Node Debugging (Without SSH)
+```bash
+kubectl debug node/<node-name> -it --image=ubuntu --profile=sysadmin
+
+chroot /host    # Access the node's filesystem
+```
+Requires appropriate permissions and security policies.
+
+## 6. Essential Node-Level Commands
+```bash
+whoami
+hostname
+ip addr
+systemctl status kubelet
+journalctl -u kubelet
+crictl ps
+crictl pods
+crictl images
+ls /etc/kubernetes/manifests/
+```
+
+## Remember
+- kubectl    : Access Kubernetes through the API Server.
+- ssh        : Access the node's operating system remotely.
+- docker exec: Access a container-based node.
+- crictl     : Communicate with the node's container runtime.
+- exit       : Disconnect from the node.
