@@ -456,6 +456,13 @@ containers[].image defines the image used to create the container.
 
 
 
+# ReplicationContoller and ReplicSet 
+A ReplicaSet ensures that a required number of matching Pods exists.
+ReplicationController is the older implementation. ReplicaSet supports more expressive label selectors and is normally managed through a Deployment.
+
+$ kubectl scale --replicas=6 replicaset myapp-replicaset
+
+
 
 
 
