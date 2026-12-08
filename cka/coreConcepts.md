@@ -503,14 +503,20 @@ kubectl create ns prod
 
 # Create Pods
 kubectl run nginx --image=nginx -n dev
-kubectl run nginx --image=nginx -n prod
+
+# Create resource in non - default ns
+kubectl apply -f config.yml --namespace=nameSpacex   # Better to have the "namespace" defined in the yml file
 
 # List Pods in a specific namespace
+kubectl get pods --namespace=kube-system
+or
 kubectl get pods -n dev
 
 # List Pods across all namespaces
+kubectl get pods --all-namespaces
 kubectl get pods -A
 
+n
 # Namespace in YAML: 
     apiVersion: v1
     kind: Namespace
@@ -560,3 +566,10 @@ within the same Kubernetes cluster using Service DNS names.
 - CoreDNS resolves Service DNS names.
 - NetworkPolicy can restrict cross-namespace traffic
   when supported by the networking plugin.
+
+Remember:
+- Same namespace: Service name is sufficient.
+- Different namespace: Service name + destination namespace is sufficient.
+- Full DNS works from any namespace.
+- cluster.local is the default cluster domain.
+CoreDNS handles the DNS resolution in all three cases.
