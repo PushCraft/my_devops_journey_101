@@ -482,3 +482,81 @@ kubectl replace --force -f pod.yaml
 
 
 
+### Namespaces
+Namespaces provide logical separation of resources within the same Kubernetes cluster.
+Purpose:
+- Separate environments (Dev, Test, Production).
+- Avoid resource naming conflicts.
+- Control resource consumption using ResourceQuota.
+- Manage access permissions using RBAC.
+- Apply network restrictions using NetworkPolicy.
+- Allow multiple teams to share the same cluster.
+Note: Namespaces provide logical separation, not automatic network or physical isolation.
+
+Common-Commands:
+# List namespaces
+kubectl get ns
+
+# Create namespaces
+kubectl create ns dev
+kubectl create ns prod
+
+# Create Pods
+kubectl run nginx --image=nginx -n dev
+kubectl run nginx --image=nginx -n prod
+
+# List Pods in a specific namespace
+kubectl get pods -n dev
+
+# List Pods across all namespaces
+kubectl get pods -A
+
+# Namespace in YAML: 
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+    name: dev
+
+# Change default namespace:
+kubectl config set-context --current --namespace=dev
+
+# Return to the dault ns.
+kubectl config set-context --current --namespace=default
+
+# ResourceQuota
+Limits resource consumption within a namespace.
+Yaml:
+    apiVersion: v1
+    kind: ResourceQuota
+    metadata:
+    name: dev-quota
+    namespace: dev
+
+# Cross-Namespace Communication
+Allows resources in different namespaces to communicate
+within the same Kubernetes cluster using Service DNS names.
+
+#### DNS Format
+<service-name>.<namespace>.svc.cluster.local
+<service-name>.<namespace>.svc.<cluster-domain>
+
+#### Example
+
+- Same namespace: database
+- Different namespace: database.production
+- Full DNS: database.production.svc.cluster.local
+
+#### Traffic Flow
+
+    Frontend Pod (development)
+            ↓
+    Database Service (production)
+            ↓
+    Database Pod (production)
+
+#### Key Points
+- Namespaces provide logical separation, not network isolation.
+- Cross-namespace communication is allowed by default.
+- CoreDNS resolves Service DNS names.
+- NetworkPolicy can restrict cross-namespace traffic
+  when supported by the networking plugin.
