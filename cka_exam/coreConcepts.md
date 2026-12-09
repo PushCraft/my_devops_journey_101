@@ -576,3 +576,36 @@ CoreDNS handles the DNS resolution in all three cases.
 
 
 
+
+
+### Kubectly apply:
+declarative resource management command that creates or updates Kubernetes resources based on the desired configuration defined in a YAML file.
+
+Configuration	Description
+Local          	YAML file on your machine
+Live	        Current resource configuration in Kubernetes
+Last applied	Previously applied configuration stored as an annotation
+
+# Eseential Commands:
+# -f / --filename : Specify configuration file
+kubectl apply -f deployment.yaml
+
+# Apply all supported manifest files in a directory
+kubectl apply -f ./manifests/
+
+# -R / --recursive : Include subdirectories
+kubectl apply -R -f ./manifests/
+
+# Preview proposed configuration differences
+kubectl diff -f deployment.yaml
+
+# --dry-run=server : Validate through API Server
+# No short form; does not persist changes
+kubectl apply -f deployment.yaml --dry-run=server
+
+# View previously applied configuration
+kubectl apply view-last-applied deployment/nginx
+
+# -o / --output : Specify output format
+# View live configuration
+kubectl get deployment nginx -o yaml
