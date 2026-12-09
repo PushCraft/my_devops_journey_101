@@ -55,5 +55,51 @@ kubectl apply -f deployment.yaml
 - Verify resources after creation.
 
 ## Reference
-
 https://kubernetes.io/docs/reference/kubectl/conventions/
+
+
+
+### Imperative : This technique will save the time.
+
+# Pods
+kubectl run nginx --image=nginx
+kubectl run redis --image=redis:alpine
+kubectl run nginx --image=nginx --port=80
+kubectl run nginx --image=nginx --labels="app=web"
+
+# Deployments
+kubectl create deployment web --image=nginx
+
+kubectl create deployment web \
+  --image=nginx --replicas=3
+
+kubectl scale deployment web --replicas=5
+kubectl set image deployment/web nginx=nginx:alpine
+
+
+# Services 
+kubectl expose deployment web --port=80
+
+kubectl expose deployment web \
+  --type=NodePort --port=80
+
+kubectl expose deployment web \
+  --port=8080 --target-port=80
+
+
+# Generate YAML : without creating resources ( This will provide you the .yml )
+
+  # pod
+  kubectl run nginx \
+  --image=nginx \
+  --dry-run=client -o yaml > pod.yaml
+
+  # Deployment
+  kubectl create deployment web \
+  --image=nginx --replicas=3 \
+  --dry-run=client -o yaml > deployment.yaml
+
+  # Service : for existing deployment
+  kubectl expose deployment web \
+  --port=80 --type=NodePort \
+  --dry-run=client -o yaml > service.yaml
