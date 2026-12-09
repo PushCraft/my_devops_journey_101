@@ -103,3 +103,22 @@ kubectl expose deployment web \
   kubectl expose deployment web \
   --port=80 --type=NodePort \
   --dry-run=client -o yaml > service.yaml
+
+
+# Generate YAML without creating a Pod
+# --dry-run : Simulate creation (no short form)
+# -o / --output : Output format
+k run nginx --image=nginx --dry-run=client -o yaml
+
+# Create a Deployment with four replicas
+# --replicas : Number of replicas (no short form)
+k create deployment nginx --image=nginx --replicas=4
+
+# Scale an existing Deployment
+# --replicas : Desired replica count (no short form)
+k scale deployment nginx --replicas=4
+
+# Create a ClusterIP Service
+# --port : Service port (no short form)
+# --target-port : Destination Pod port (no short form)
+k expose deployment nginx --port=80 --target-port=80
