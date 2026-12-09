@@ -80,6 +80,8 @@ kubectl set image deployment/web nginx=nginx:alpine
 # Services 
 kubectl expose deployment web --port=80
 
+kubectl expose pod redis --port=6379 --name=redis-service --type=ClusterIP
+
 kubectl expose deployment web \
   --type=NodePort --port=80
 
