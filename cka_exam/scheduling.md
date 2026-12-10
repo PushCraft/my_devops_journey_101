@@ -13,7 +13,7 @@ Taints and Tolerations control which Pods are allowed to be scheduled on specifi
 
 ## Apply Taint: On the node :
 Syntax
-kubectl taint nodes <node-name> <key>=<value>:<effect> 
+kubectl taint nodes <node-name> <key>=<value>:<taint-effect>          # "Taint-effect" -> What happens to POD's that do not tolerate this taint.
 
 example:
 kubectl taint nodes worker1 app=finance:NoSchedule
@@ -26,3 +26,20 @@ kubectl describe node worker1 | grep -i tains
 
 ## Remove the taint:
 kubectl taint nodes <node-name> <key>=<value>:NoSchedule-       # The trailing "-" removes the specified taint.
+
+
+
+### Taint effects:
+There are three types of taint effects.
+
+   Effect	                  New Pods without toleration	        Existing Pods without toleration
+  NoSchedule	              Not scheduled	                        Unaffected
+  PreferNoSchedule	        Avoided if possible                  	Unaffected
+  NoExecute	                Not scheduled                       	Evicted
+
+- NoSchedule: Hard scheduling restriction.
+- PreferNoSchedule: Soft scheduling restriction.
+- NoExecute: Scheduling restriction plus eviction.
+
+### Defining in .yml :
+<img width="335" height="294" alt="image" src="https://github.com/user-attachments/assets/6ae3075e-26c6-47e8-97a1-69db00a446f7" />
