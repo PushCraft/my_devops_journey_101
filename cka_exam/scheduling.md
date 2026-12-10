@@ -42,4 +42,5 @@ There are three types of taint effects.
 - NoExecute: Scheduling restriction plus eviction.
 
 ### Defining in .yml :
-<img width="335" height="294" alt="image" src="https://github.com/user-attachments/assets/6ae3075e-26c6-47e8-97a1-69db00a446f7" />
+<img width="227" height="359" alt="image" src="https://github.com/user-attachments/assets/47d96a61-bc99-4e49-ad53-3b1f1d89550d" />
+**Values in double quotations**
