@@ -44,3 +44,8 @@ There are three types of taint effects.
 ### Defining in .yml :
 <img width="227" height="359" alt="image" src="https://github.com/user-attachments/assets/47d96a61-bc99-4e49-ad53-3b1f1d89550d" />
 **Values in double quotations**
+
+**A taint is placed" on the "master Node" so nothing get's scheduled here.  That's the reason the new pods are not placed in the master node. 
+
+
+
