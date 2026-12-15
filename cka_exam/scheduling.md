@@ -51,8 +51,28 @@ There are three types of taint effects.
 
 ## Node Selectors:
 Allows us to restrict which nodes a Pod can be scheduled on using node labels. 
+- Restrict Pods to nodes with matching labels.
+- Defined under spec.nodeSelector.
+- Pod remains Pending if no eligible node matches.
+- Supports exact label matching.
+- Multiple nodeSelector entries use AND logic.
+- Use Node Affinity for complex scheduling rules.
 
+### Commands: 
+$ kubectl label node <node-Name> <label-key>=<label-value>
+$ kubectl label node node01 size=large   # Label a node:
+$ kubectl get nodes --show-labels 
+$ kubectl get nodes -l size=large
+$ kubectl label node node01 size=large
+$ kubectl get pods -o wide
+$ kubectl describe pod nginx
 
+![alt text](image-8.png)
+
+***
+Limitation: Node Selectors support exact label matching, but cannot express OR, NOT or prefered
+placement rules.
+***
 
 
 
