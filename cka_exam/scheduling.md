@@ -49,3 +49,19 @@ There are three types of taint effects.
 
 
 
+## Node Selectors:
+Allows us to restrict which nodes a Pod can be scheduled on using node labels. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
