@@ -77,6 +77,41 @@ placement rules.
 
 
 
+## Node Affinity:
+It allows us to control which nodes a Pod can or should be scheduled on, based on Node labels. 
+It is advanced version of nodeselector, providing more flexibility when defining scheduling conditions.
+Unlike Node selectors, Node Affinity supports expressions and multiple possible values.
+- Labels are applied to the Node.
+- Affinity rules are defined inside the Pod specifications.
+- The kube-scheduler evaluates these rules when selecting a Node. 
+
+<img width="435" height="311" alt="image" src="https://github.com/user-attachments/assets/b9b41871-d71e-45e1-ab3d-666d1d070166" />
+
+**
+This Pod can be scheduled on nodes labelled size=large OR size=medium, provided other scheduling constraints are satisfied.
+**
+
+### Essential commands: 
+kubectl get nodes --show-labels
+kubectl label node node01 size=medium
+kubectl apply -f pod.yaml
+kubectl get pods -o wide
+kubectl describe pod nginx
+
+- Advanced alternative to Node Selectors.
+- Defined under spec.affinity.nodeAffinity.
+- Required = Mandatory.
+- Preferred = Best effort.
+- IgnoredDuringExecution = No automatic eviction
+  when node labels change.
+- Operators: In, NotIn, Exists,
+  DoesNotExist, Gt, Lt.
+- Multiple nodeSelectorTerms = OR.
+- Multiple matchExpressions within a term = AND.
+
+
+
+
 
 
 
