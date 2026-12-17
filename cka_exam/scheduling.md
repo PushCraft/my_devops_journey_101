@@ -110,7 +110,8 @@ kubectl describe pod nginx
 - Multiple matchExpressions within a term = AND.
 
 
-
+- DuringScheduling: Rules are evaluated when scheduling a Pod.
+- IgnoredDuringExecution: If Node labels change after scheduling, the running Pod is not evicted because of the affinity rule. 
 
 
 
