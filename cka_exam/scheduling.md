@@ -113,9 +113,36 @@ kubectl label node node01 size=medium     # To set the label.
 
 
 
+## Node Affinity vs Taints and Tolerations
+
+- Taints repel Pods.
+- Tolerations permit Pods onto tainted nodes.
+- Tolerations alone do not guarantee placement.
+- Node Affinity restricts or prefers node placement.
+- Combine taints, tolerations and required affinity
+  to isolate dedicated workloads.
 
 
 
-
-
-
+## Resource Requests and Limits
+- Requests: Resources considered during scheduling.
+- Limits: Runtime resource restrictions.
+- Scheduler uses requests, not actual utilization.
+- Insufficient resources: Pod may remain Pending.
+- CPU limit: Throttling.
+- Memory limit: Possible OOMKilled.
+- 1000m CPU = 1 CPU.
+- LimitRange: Individual resource constraints/defaults.
+- ResourceQuota: Namespace-wide resource restrictions.
+![alt text](image-9.png)
+  CPU	Equivalent
+  100m	0.1 CPU
+  250m	0.25 CPU
+  500m	0.5 CPU
+  1000m	1 CPU
+  2000m	2 CPUs
+Commands:
+kubectl top nodes
+kubectl top pods
+kubectl get limitrange
+kubectl get resourcequota
