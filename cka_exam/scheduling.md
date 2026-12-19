@@ -93,10 +93,8 @@ This Pod can be scheduled on nodes labelled size=large OR size=medium, provided 
 
 ### Essential commands: 
 kubectl get nodes --show-labels
-kubectl label node node01 size=medium
-kubectl apply -f pod.yaml
-kubectl get pods -o wide
-kubectl describe pod nginx
+kubectl label node node01 size=medium     # To set the label.
+
 
 - Advanced alternative to Node Selectors.
 - Defined under spec.affinity.nodeAffinity.
