@@ -146,3 +146,41 @@ kubectl top nodes
 kubectl top pods
 kubectl get limitrange
 kubectl get resourcequota
+
+**
+There are no default limitations set.
+
+## Kubernetes Resource Units 
+### CPU
+- 1 CPU = 1 logical core/vCPU = 1000m (millicores).
+- 100m  = 0.1 CPU
+- 250m  = 0.25 CPU
+- 500m  = 0.5 CPU
+- 1000m = 1 CPU
+- 2000m = 2 CPUs
+
+### Memory
+- Ki = Kibibyte
+- Mi = Mebibyte
+- Gi = Gibibyte
+- Ti = Tebibyte
+
+1 Mi = 1024 Ki
+1 Gi = 1024 Mi
+1 Ti = 1024 Gi
+
+- 256Mi = 0.25Gi
+- 512Mi = 0.5Gi
+- 1024Mi = 1Gi
+- 2048Mi = 2Gi
+
+### Decimal vs Binary
+- 1G  = 1000 MB = 1,000,000,000 bytes
+- 1Gi = 1024 MiB = 1,073,741,824 bytes
+
+### Resource Management
+- Requests: Used by the scheduler for Pod placement.
+- Limits: Maximum permitted resource consumption.
+- CPU exceeds limit -> Throttling.
+- Memory exceeds limit -> Possible OOMKilled.
+
