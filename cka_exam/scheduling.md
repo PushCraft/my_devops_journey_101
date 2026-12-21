@@ -183,4 +183,4 @@ There are no default limitations set.
 - Limits: Maximum permitted resource consumption.
 - CPU exceeds limit -> Throttling.
 - Memory exceeds limit -> Possible OOMKilled.
-
+- The scheduler does not use live CPU and memory utilization to determine whether a resource request fits.
