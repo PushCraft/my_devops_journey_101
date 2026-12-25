@@ -184,3 +184,72 @@ There are no default limitations set.
 - CPU exceeds limit -> Throttling.
 - Memory exceeds limit -> Possible OOMKilled.
 - The scheduler does not use live CPU and memory utilization to determine whether a resource request fits.
+
+
+**
+##Production troubleshooting
+Problem	                            Likely reason
+Pod Pending	                  Insufficient available scheduling capacity
+OOMKilled	                  Container exceeded its enforced memory limit or encountered an OOM condition
+Slow application	            Potential CPU throttling
+Poor node utilization	        Excessive resource requests
+Resource allocation rejected	ResourceQuota or LimitRange policy
+
+
+## LimitRange
+- Namespace-scoped Kubernetes resource.
+- Enforces resource constraints on individual objects.
+- Can assign default CPU and memory requests/limits.
+- Applied during admission of new Pods.
+- Does not retroactively modify existing Pods.
+
+Fields:
+- default        -> Default limit
+- defaultRequest -> Default request
+- min            -> Minimum allowed value
+- max            -> Maximum allowed value
+
+Types:
+- Container
+- Pod
+- PersistentVolumeClaim
+
+Commands:
+- kubectl get limitrange
+- kubectl describe limitrange <name>
+- kubectl apply -f limitrange.yaml
+
+LimitRange    -> Individual resource constraints.
+ResourceQuota -> Aggregate namespace constraints.
+
+
+
+
+### DaemonSets.
+
+A DaemonSet ensures that one copy of a Pod runs on every eligible node.
+Unlike a Deployment, the number of Pods is determined by the number of eligible nodes rather than a specified replica count.
+- One managed Pod per eligible node.
+- New eligible node = new DaemonSet Pod.
+- DaemonSet controller maintains desired state.
+- Scheduler normally assigns the Pods.
+- Used for logging, monitoring and networking.
+
+## Commands
+kubectl get ds
+kubectl describe ds node-agent
+
+# -n / --namespace
+kubectl get ds -n kube-system
+
+# -o / --output
+kubectl get pods -o wide
+
+## YAML essentials
+
+apiVersion: apps/v1
+kind: DaemonSet
+
+# Deployment-like selector and template.
+# No replicas field.
+
