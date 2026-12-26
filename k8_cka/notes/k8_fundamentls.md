@@ -1,13 +1,11 @@
 # Kubernetes Fundamentals
-
 Hands-on notes for learning Kubernetes fundamentals and preparing for the Certified Kubernetes Administrator (CKA) exam.
 
 ## 1. Manifest Structure (YAML)
-
 A Kubernetes manifest describes the desired state of a resource.
 
 | Field | Description | Data type |
-| --- | --- | --- |
+| ---          | ---        | ---           |
 | `apiVersion` | Kubernetes API group and version | String |
 | `kind` | Resource type, such as Pod, Deployment or Service | String |
 | `metadata` | Resource information, such as name and labels | Dictionary |
@@ -15,11 +13,9 @@ A Kubernetes manifest describes the desired state of a resource.
 | `spec.containers` | Containers within a Pod | List of dictionaries |
 
 ## 2. Create a Pod
-
 A Pod is the smallest deployable unit in Kubernetes. It contains one or more containers.
 
 **File: `nginx.yaml`**
-
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -32,17 +28,14 @@ spec:
 ```
 
 ### Create or apply a configuration
-
 ```bash
 kubectl apply -f nginx.yaml                # Create or update using a manifest
 kubectl create -f nginx.yaml               # Create a new resource using a manifest
 kubectl run nginx-pod --image=nginx        # Create a Pod directly from the CLI
 ```
-
 These are alternative methods of creating the same Pod. `create` and `run` fail if the resource already exists.
 
 ## 3. Inspect Resources
-
 ```bash
 kubectl cluster-info                       # Display cluster information
 kubectl get nodes                          # List nodes
@@ -78,28 +71,22 @@ kubectl exec -it nginx-pod -- sh           # Open an interactive shell
 kubectl delete pod nginx-pod                # Delete a Pod and terminate its containers
 kubectl delete node worker1                 # Remove the Node resource from Kubernetes
 ```
-
 > Deleting a Node resource does not shut down or delete its VM or physical machine. In production, drain the node before planned removal to safely evict eligible workloads.
 
 ## 4. Namespaces
-
 A namespace logically groups resources within a Kubernetes cluster, similar to a folder.
-
 ```bash
-kubectl get namespaces                     # List namespaces
+kubectl get namespaces                     # List namespaces or use "ns"
 kubectl create namespace development       # Create a namespace
 kubectl get pods -n development             # List Pods in a specific namespace
 kubectl get pods -A                         # List Pods across all namespaces
 ```
-
 - `-n`: Specify a namespace.
 - `-A`: All namespaces.
 - Namespaces are not physical boundaries; nodes are cluster-scoped resources.
 
 ## 5. ReplicationController and ReplicaSet
-
 Both controllers maintain the desired number of Pod replicas through reconciliation.
-
 | Feature | ReplicationController (RC) | ReplicaSet (RS) |
 | --- | --- | --- |
 | API version | `v1` | `apps/v1` |
