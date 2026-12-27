@@ -135,7 +135,6 @@ kubectl delete rc nginx-rc                  # Delete the controller and its Pods
 ```
 
 ### ReplicaSet manifest
-
 **File: `nginx-rs.yaml`**
 
 ```yaml
@@ -195,7 +194,6 @@ kubectl logs <pod-name>
 ```
 
 ## 6. Labels and Selectors
-
 - **Label:** Identifies a resource using a key-value pair.
 - **Selector:** Filters resources based on matching labels.
 - **ReplicaSet:** Manages matching Pods to maintain the desired replica count.
@@ -211,7 +209,6 @@ template:
     labels:
       app: nginx
 ```
-
 - Every selector requirement must match the Pod template's labels; otherwise, Kubernetes rejects the manifest.
 - The Pod template may contain additional labels.
 - A ReplicaSet's own `metadata.labels` is independent of the Pod selector.
