@@ -179,11 +179,16 @@ There are no default limitations set.
 - 1Gi = 1024 MiB = 1,073,741,824 bytes
 
 ### Resource Management
-- Requests: Used by the scheduler for Pod placement.
+- Requests: Used by the scheduler for Pod placement. ( Provisioned )
 - Limits: Maximum permitted resource consumption.
 - CPU exceeds limit -> Throttling.
 - Memory exceeds limit -> Possible OOMKilled.
 - The scheduler does not use live CPU and memory utilization to determine whether a resource request fits.
+
+
+kubectl explain pod.spec.containers.resources
+kubectl explain pod.spec.containers.resources.requests
+kubectl explain pod.spec.containers.resources.limits
 
 
 **
@@ -194,6 +199,8 @@ OOMKilled	                  Container exceeded its enforced memory limit or enco
 Slow application	            Potential CPU throttling
 Poor node utilization	        Excessive resource requests
 Resource allocation rejected	ResourceQuota or LimitRange policy
+
+
 
 
 ## LimitRange
