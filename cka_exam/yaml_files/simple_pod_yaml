@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: pod-web01
+  name: pod-web01
+spec:
+  containers:
+  - image: ngninx
+    name: pod-web01
+    resources: {}
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+status: {}
