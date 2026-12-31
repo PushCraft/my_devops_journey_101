@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    env: prod
+  name: web03
+spec:
+  containers:
+  - image: nginx:latest
+    name: web03
