@@ -202,6 +202,25 @@ Resource allocation rejected	ResourceQuota or LimitRange policy
 
 
 
+**
+## Create a ReplicaSet (RS)
+
+There is no dedicated imperative command to create a ReplicaSet.
+Instead, generate a Deployment YAML and modify it.
+
+kubectl create deployment nginx-rs --image=nginx --replicas=3 --dry-run=client -o yaml > rs.yaml
+
+Changes:
+- Change `kind: Deployment` to `kind: ReplicaSet`.
+- Remove `strategy: {}` and `status: {}`.
+- Ensure selector labels match the Pod template labels.
+
+kubectl apply -f rs.yaml
+
+# -o = --output
+# -f = --filename
+**
+
 
 ## LimitRange
 - Namespace-scoped Kubernetes resource.
